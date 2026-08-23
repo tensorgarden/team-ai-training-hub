@@ -243,6 +243,33 @@ describe("Team AI Training Hub — demo data integrity", () => {
     }
   });
 
+  it('keeps stale training modules out of the current learning path until revalidated', () => {
+    const memberIds = new Set(demoTeamMembers.map(member => member.id));
+    const reviewDue = demoTrainingModules.filter(trainingModule => trainingModule.contentCurrency === 'review_due');
+    const current = demoTrainingModules.filter(trainingModule => trainingModule.contentCurrency === 'current');
+
+    expect(reviewDue.length, 'fixture must include stale modules so the refresh queue is not vacuous').toBeGreaterThan(0);
+    expect(current.length, 'fixture must include current modules').toBeGreaterThan(0);
+
+    for (const trainingModule of demoTrainingModules) {
+      const reviewedAt = new Date(trainingModule.lastReviewedAt).getTime();
+      expect(memberIds.has(trainingModule.maintenanceOwnerMemberId), `${trainingModule.id} has an unknown maintenance owner`).toBe(true);
+      expect(Number.isNaN(reviewedAt), `${trainingModule.id} has an invalid lastReviewedAt`).toBe(false);
+
+      if (trainingModule.contentCurrency === 'review_due') {
+        expect(trainingModule.reviewDueReason?.trim().length ?? 0, `${trainingModule.id} needs a substantial review-due reason`).toBeGreaterThan(50);
+        expect(trainingModule.reviewDueReason?.toLowerCase() ?? '', `${trainingModule.id} reason must name the change that triggered review`).toMatch(/model|update|drift|policy/);
+      } else {
+        expect(trainingModule.reviewDueReason, `${trainingModule.id} is current and should not carry a review-due reason`).toBeNull();
+      }
+    }
+
+    const latestCurrentReview = Math.max(...current.map(trainingModule => new Date(trainingModule.lastReviewedAt).getTime()));
+    for (const trainingModule of reviewDue) {
+      expect(new Date(trainingModule.lastReviewedAt).getTime(), `${trainingModule.id} marked review_due should predate current modules`).toBeLessThan(latestCurrentReview);
+    }
+  });
+
   it("training modules include hands-on practice and capability checks", () => {
     for (const tm of demoTrainingModules) {
       expect(tm.practiceScenario.trim().length, `${tm.id} is missing a practice lab`).toBeGreaterThan(40);

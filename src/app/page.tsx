@@ -388,14 +388,23 @@ function ShadowAiSignals() {
 function TrainingModuleCard({ module }: { module: TrainingModule }) {
   const statusColor = module.completionRate >= 80 ? "emerald" : module.completionRate >= 50 ? "amber" : "red";
   const diffTones = { beginner: "green", intermediate: "blue", advanced: "purple" } as const;
+  const owner = findMember(module.maintenanceOwnerMemberId);
+  const reviewedLabel = new Date(module.lastReviewedAt).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
   return (
     <div className="rounded-2xl bg-white/90 p-5 shadow-sm border border-slate-100">
       <div className="flex items-start justify-between mb-2">
-        <Badge tone={diffTones[module.difficulty] || "slate"}>{module.difficulty}</Badge>
+        <div className="flex items-center gap-2">
+          <Badge tone={diffTones[module.difficulty] || "slate"}>{module.difficulty}</Badge>
+          {module.contentCurrency === "review_due" && <Badge tone="amber">review due</Badge>}
+        </div>
         <span className="text-xs text-slate-400">{module.durationMinutes} min</span>
       </div>
       <h3 className="font-bold text-slate-900 mb-1">{module.title}</h3>
       <p className="text-sm text-slate-500 mb-3">{module.description}</p>
+      <p className="mb-3 text-xs text-slate-500">Maintained by {owner?.fullName || module.maintenanceOwnerMemberId} · reviewed {reviewedLabel}</p>
+      {module.contentCurrency === "review_due" && module.reviewDueReason && (
+        <p className="mb-3 rounded-xl bg-amber-50 p-2 text-xs leading-5 text-amber-800">{module.reviewDueReason}</p>
+      )}
       <div className="mb-3 space-y-2 rounded-xl bg-indigo-50/70 p-3 text-xs text-slate-600">
         <p><span className="font-semibold text-indigo-700">Practice lab:</span> {module.practiceScenario}</p>
         <p><span className="font-semibold text-indigo-700">Capability check:</span> {module.capabilityOutcome}</p>

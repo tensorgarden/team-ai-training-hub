@@ -60,6 +60,10 @@ export interface TrainingModule {
   capabilityOutcome: string;
   reinforcementCadenceDays: number;
   reinforcementActivity: string;
+  lastReviewedAt: string;
+  maintenanceOwnerMemberId: string;
+  contentCurrency: "current" | "review_due";
+  reviewDueReason: string | null;
   criticalThinkingCheckpoint: string;
   independentJudgmentDrill: string;
   reasoningOwnershipReflection: string;
