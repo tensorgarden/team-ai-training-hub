@@ -28,6 +28,34 @@ export interface TeamMember {
   joinedAt: string;
 }
 
+export type AILiteracyReadinessStatus = "current" | "needs_refresh";
+export type AILiteracyAudience = "employees" | "contractors" | "service_providers";
+export type AILiteracyRiskContext = "standard" | "high";
+export type AILiteracyWorkflowState = "none" | "risk_assessment" | "remediation";
+
+export interface TrainingRecordArtifact {
+  id: string;
+  artifactType: "training_record";
+  title: string;
+  recordedAt: string;
+}
+
+export interface AILiteracyReadiness {
+  id: string;
+  status: AILiteracyReadinessStatus;
+  ownerMemberId: string;
+  coveredAudiences: AILiteracyAudience[];
+  targetRoles: TeamRole[];
+  riskContext: AILiteracyRiskContext;
+  requiredTopics: string[];
+  lastDeliveredAt: string;
+  nextRefreshAt: string;
+  completionPercent: number;
+  evidenceArtifactIds: string[];
+  openFinding: string | null;
+  workflowState: AILiteracyWorkflowState;
+}
+
 export interface PromptTemplate {
   id: string;
   title: string;

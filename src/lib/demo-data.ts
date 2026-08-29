@@ -1,4 +1,4 @@
-import type { CapabilityCheck, TeamMember, PromptTemplate, TrainingModule, AdoptionMetrics, UsageLog, PrePostTrainingBenchmark, ShadowAiToolSignal } from "./types";
+import type { AILiteracyReadiness, CapabilityCheck, TeamMember, PromptTemplate, TrainingModule, AdoptionMetrics, UsageLog, PrePostTrainingBenchmark, ShadowAiToolSignal, TrainingRecordArtifact } from "./types";
 
 export const demoTeamMembers: TeamMember[] = [
   {
@@ -138,6 +138,85 @@ export const demoTeamMembers: TeamMember[] = [
     workflowTransferReviewAt: "2026-07-31T16:00:00Z",
     workflowTransferSuccessCriteria: "Confirm David prepares one board-summary workflow inside the approved workspace, applies the redaction checklist, and passes the human safety review before briefing use.",
     joinedAt: "2025-01-10T09:00:00Z",
+  },
+];
+
+export const demoTrainingRecordArtifacts: TrainingRecordArtifact[] = [
+  {
+    id: "tra_001",
+    artifactType: "training_record",
+    title: "Employee AI safety baseline attendance and guidance log",
+    recordedAt: "2026-07-08T09:00:00Z",
+  },
+  {
+    id: "tra_002",
+    artifactType: "training_record",
+    title: "Engineering review workflow lab record",
+    recordedAt: "2026-07-07T09:00:00Z",
+  },
+  {
+    id: "tra_003",
+    artifactType: "training_record",
+    title: "External operator AI handling briefing",
+    recordedAt: "2026-06-10T09:00:00Z",
+  },
+];
+
+export const demoAiLiteracyReadiness: AILiteracyReadiness[] = [
+  {
+    id: "lit_001",
+    status: "current",
+    ownerMemberId: "mem_005",
+    coveredAudiences: ["employees"],
+    targetRoles: ["sales", "marketing", "support", "hr"],
+    riskContext: "standard",
+    requiredTopics: [
+      "Approved-tool boundaries and confidential-data handling",
+      "Source verification, output challenge, and human escalation",
+    ],
+    lastDeliveredAt: "2026-07-08T09:00:00Z",
+    nextRefreshAt: "2026-10-08T09:00:00Z",
+    completionPercent: 100,
+    evidenceArtifactIds: ["tra_001"],
+    openFinding: null,
+    workflowState: "none",
+  },
+  {
+    id: "lit_002",
+    status: "current",
+    ownerMemberId: "mem_005",
+    coveredAudiences: ["employees", "contractors"],
+    targetRoles: ["engineering"],
+    riskContext: "high",
+    requiredTopics: [
+      "Source-grounded architecture review and unsupported-claim challenge",
+      "Human oversight, override authority, and escalation for unresolved risk",
+      "Approval handoff and affected-team communication",
+    ],
+    lastDeliveredAt: "2026-07-07T09:00:00Z",
+    nextRefreshAt: "2026-10-07T09:00:00Z",
+    completionPercent: 80,
+    evidenceArtifactIds: ["tra_002"],
+    openFinding: null,
+    workflowState: "none",
+  },
+  {
+    id: "lit_003",
+    status: "needs_refresh",
+    ownerMemberId: "mem_005",
+    coveredAudiences: ["service_providers"],
+    targetRoles: ["support", "sales"],
+    riskContext: "standard",
+    requiredTopics: [
+      "Approved-tool boundaries and customer-data handling",
+      "Source verification and escalation of uncertain outputs",
+    ],
+    lastDeliveredAt: "2026-06-10T09:00:00Z",
+    nextRefreshAt: "2026-07-10T09:00:00Z",
+    completionPercent: 58,
+    evidenceArtifactIds: ["tra_003"],
+    openFinding: "Service-provider briefing predates the approved-workspace guidance and has not been refreshed for the current customer-data handling path.",
+    workflowState: "remediation",
   },
 ];
 

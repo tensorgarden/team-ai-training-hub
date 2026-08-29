@@ -1,5 +1,5 @@
-import { demoTeamMembers, demoPromptTemplates, demoTrainingModules, demoUsageLogs, demoAdoptionMetrics, demoPrePostBenchmarks, demoCapabilityChecks, demoShadowAiSignals } from "@/lib/demo-data";
-import type { TeamMember, PromptTemplate, TrainingModule, UsageLog, PrePostTrainingBenchmark, CapabilityCheck, ShadowAiToolSignal } from "@/lib/types";
+import { demoTeamMembers, demoPromptTemplates, demoTrainingModules, demoUsageLogs, demoAdoptionMetrics, demoPrePostBenchmarks, demoCapabilityChecks, demoShadowAiSignals, demoAiLiteracyReadiness } from "@/lib/demo-data";
+import type { AILiteracyReadiness, TeamMember, PromptTemplate, TrainingModule, UsageLog, PrePostTrainingBenchmark, CapabilityCheck, ShadowAiToolSignal } from "@/lib/types";
 
 // --- Reusable components ---
 
@@ -383,6 +383,61 @@ function ShadowAiSignals() {
   );
 }
 
+function AILiteracyReadinessRow({ record }: { record: AILiteracyReadiness }) {
+  const owner = findMember(record.ownerMemberId);
+  const statusTone = record.status === "current" ? "green" : "amber";
+  const statusLabel = record.status === "current" ? "current" : "needs refresh";
+  const audienceLabel = record.coveredAudiences.join(" · ").replace("_", " ");
+  const refreshLabel = new Date(record.nextRefreshAt).toLocaleDateString("en-US", { month: "short", day: "numeric" });
+  const progressColor = record.status === "current" ? "emerald" : "amber";
+
+  return (
+    <div className="rounded-2xl border border-slate-100 bg-white/90 p-4 text-sm shadow-sm">
+      <div className="flex items-start justify-between gap-3">
+        <div>
+          <h3 className="font-bold text-slate-900">{record.targetRoles.join(", ")} coverage</h3>
+          <p className="mt-0.5 text-xs text-slate-500">
+            {audienceLabel} · {record.targetRoles.length} role groups · owner {owner?.fullName || record.ownerMemberId}
+          </p>
+        </div>
+        <div className="flex items-center gap-2">
+          {record.riskContext === "high" && <Badge tone="red">high-risk context</Badge>}
+          <Badge tone={statusTone}>{statusLabel}</Badge>
+        </div>
+      </div>
+      <div className="mt-3 flex items-center gap-3">
+        <div className="flex-1"><ProgressBar value={record.completionPercent} color={progressColor} /></div>
+        <span className="text-xs font-semibold text-slate-700">{record.completionPercent}%</span>
+      </div>
+      <p className="mt-1 text-xs text-slate-400">
+        Programme coverage · {record.requiredTopics.length} required topics · refresh {refreshLabel} · {record.evidenceArtifactIds.length} evidence record{record.evidenceArtifactIds.length === 1 ? "" : "s"}
+      </p>
+      {record.openFinding && (
+        <p className="mt-2 rounded-xl bg-amber-50 p-2 text-xs leading-5 text-amber-800">
+          <span className="font-semibold">Open finding · {record.workflowState.replace("_", " ")}:</span> {record.openFinding}
+        </p>
+      )}
+    </div>
+  );
+}
+
+function AILiteracyReadinessPanel() {
+  return (
+    <Card>
+      <div className="mb-4 flex items-center justify-between">
+        <h2 className="text-lg font-bold text-slate-900">AI Literacy Readiness</h2>
+        <Badge tone="purple">{demoAiLiteracyReadiness.length} coverage records</Badge>
+      </div>
+      <p className="mb-4 text-sm text-slate-500">
+        Role-specific AI guidance is tracked with delivery evidence and refresh ownership. Completion reflects programme coverage, not a competence score.
+      </p>
+      <div className="space-y-3">
+        {demoAiLiteracyReadiness.map(record => <AILiteracyReadinessRow key={record.id} record={record} />)}
+      </div>
+    </Card>
+  );
+}
+
 // --- Training modules ---
 
 function TrainingModuleCard({ module }: { module: TrainingModule }) {
@@ -550,6 +605,7 @@ export default function Home() {
         <div className="space-y-6">
           <TeamAdoption />
           <ReadinessReviewQueue />
+          <AILiteracyReadinessPanel />
           <RecertificationQueue />
           <ShadowAiSignals />
           <BusinessImpactBenchmarks />

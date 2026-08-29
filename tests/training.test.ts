@@ -7,7 +7,9 @@ import {
   demoCapabilityChecks,
   demoAdoptionMetrics,
   demoPrePostBenchmarks,
-  demoShadowAiSignals
+  demoShadowAiSignals,
+  demoAiLiteracyReadiness,
+  demoTrainingRecordArtifacts
 } from "@/lib/demo-data";
 
 describe("Team AI Training Hub — demo data integrity", () => {
@@ -583,5 +585,69 @@ describe("Team AI Training Hub — shadow AI signal governance", () => {
 
     const actualCountAboveBenchmark = demoTeamMembers.filter(member => member.adoptionScore >= member.roleBenchmark).length;
     expect(demoAdoptionMetrics.memberCountAboveRoleBenchmark, "metric count must match actual data").toBe(actualCountAboveBenchmark);
+  });
+});
+
+describe('Team AI Training Hub — role-specific AI literacy readiness', () => {
+  const memberIds = new Set(demoTeamMembers.map(member => member.id));
+  const artifactIds = new Set(demoTrainingRecordArtifacts.map(artifact => artifact.id));
+
+  it('keeps literacy coverage role-specific, dated, bounded, and evidence-backed', () => {
+    expect(demoAiLiteracyReadiness.length).toBeGreaterThanOrEqual(3);
+    expect(new Set(demoAiLiteracyReadiness.flatMap(record => record.coveredAudiences))).toEqual(
+      new Set(['employees', 'contractors', 'service_providers'])
+    );
+
+    for (const artifact of demoTrainingRecordArtifacts) {
+      expect(artifact.artifactType).toBe('training_record');
+      expect(Number.isNaN(new Date(artifact.recordedAt).getTime()), `${artifact.id} has an invalid recordedAt`).toBe(false);
+    }
+
+    for (const record of demoAiLiteracyReadiness) {
+      expect(memberIds.has(record.ownerMemberId), `${record.id} has an unknown accountable owner`).toBe(true);
+      expect(record.coveredAudiences.length, `${record.id} needs covered audiences`).toBeGreaterThan(0);
+      expect(record.targetRoles.length, `${record.id} needs target roles`).toBeGreaterThan(0);
+      expect(record.requiredTopics.length, `${record.id} needs role-relevant topics`).toBeGreaterThanOrEqual(2);
+      expect(record.completionPercent, `${record.id} completion must be bounded`).toBeGreaterThanOrEqual(0);
+      expect(record.completionPercent, `${record.id} completion must be bounded`).toBeLessThanOrEqual(100);
+
+      const deliveredAt = new Date(record.lastDeliveredAt).getTime();
+      const refreshAt = new Date(record.nextRefreshAt).getTime();
+      expect(Number.isNaN(deliveredAt), `${record.id} has an invalid delivery date`).toBe(false);
+      expect(Number.isNaN(refreshAt), `${record.id} has an invalid refresh date`).toBe(false);
+      expect(refreshAt, `${record.id} refresh must follow delivery`).toBeGreaterThan(deliveredAt);
+
+      expect(record.evidenceArtifactIds.length, `${record.id} needs training-record evidence`).toBeGreaterThan(0);
+      for (const artifactId of record.evidenceArtifactIds) {
+        expect(artifactIds.has(artifactId), `${record.id} references unknown evidence ${artifactId}`).toBe(true);
+      }
+    }
+  });
+
+  it('includes human-oversight guidance for high-risk literacy coverage', () => {
+    const highRisk = demoAiLiteracyReadiness.filter(record => record.riskContext === 'high');
+    expect(highRisk.length, 'fixture must include high-risk literacy coverage').toBeGreaterThan(0);
+
+    for (const record of highRisk) {
+      expect(record.requiredTopics.join(' ').toLowerCase(), `${record.id} needs oversight or override guidance`).toMatch(/human oversight|override|escalation/);
+    }
+  });
+
+  it('routes non-current literacy coverage into an active remediation or assessment workflow', () => {
+    const current = demoAiLiteracyReadiness.filter(record => record.status === 'current');
+    const needsRefresh = demoAiLiteracyReadiness.filter(record => record.status === 'needs_refresh');
+
+    expect(current.length, 'fixture must include current literacy coverage').toBeGreaterThan(0);
+    expect(needsRefresh.length, 'fixture must include a refresh gap').toBeGreaterThan(0);
+
+    for (const record of current) {
+      expect(record.openFinding, `${record.id} is current and should not have an open finding`).toBeNull();
+      expect(record.workflowState, `${record.id} is current and should not be in active remediation`).toBe('none');
+    }
+
+    for (const record of needsRefresh) {
+      expect(record.openFinding?.trim().length ?? 0, `${record.id} needs a visible open finding`).toBeGreaterThan(50);
+      expect(['risk_assessment', 'remediation']).toContain(record.workflowState);
+    }
   });
 });
