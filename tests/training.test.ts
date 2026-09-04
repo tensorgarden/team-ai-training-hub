@@ -395,6 +395,18 @@ describe("Team AI Training Hub — demo data integrity", () => {
       ).toBeLessThan(latestCurrentReview);
     }
   });
+
+  it('reports manager-support coverage for the adoption gap', () => {
+    const supportedMembers = demoTeamMembers.filter(member =>
+      Boolean(member.managerSupportOwner && member.managerCheckInAt && member.managerSupportAction)
+    );
+
+    expect(supportedMembers.length, 'fixture must include manager-backed interventions').toBeGreaterThan(0);
+    expect(supportedMembers.length, 'coverage should leave an observable support gap').toBeLessThan(demoTeamMembers.length);
+    expect(demoAdoptionMetrics.managerSupportCoveragePercent).toBe(
+      Math.round((supportedMembers.length / demoTeamMembers.length) * 100)
+    );
+  });
 });
 
 describe("Team AI Training Hub — post-training capability checks", () => {

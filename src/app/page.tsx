@@ -179,9 +179,19 @@ function AdoptionRow({ member }: { member: TeamMember }) {
 }
 
 function TeamAdoption() {
+  const managerSupportedMembers = demoTeamMembers.filter(member =>
+    Boolean(member.managerSupportOwner && member.managerCheckInAt && member.managerSupportAction)
+  ).length;
+
   return (
     <Card>
-      <h2 className="text-lg font-bold text-slate-900 mb-4">Team Adoption</h2>
+      <div className="mb-4 flex items-center justify-between gap-3">
+        <h2 className="text-lg font-bold text-slate-900">Team Adoption</h2>
+        <Badge tone="indigo">{demoAdoptionMetrics.managerSupportCoveragePercent}% manager-backed</Badge>
+      </div>
+      <p className="mb-4 text-sm text-slate-500">
+        {managerSupportedMembers} of {demoTeamMembers.length} members have a named manager, check-in, and workflow support action.
+      </p>
       <div>
         {[...demoTeamMembers].sort((a, b) => b.adoptionScore - a.adoptionScore).map(m => <AdoptionRow key={m.id} member={m} />)}
       </div>
