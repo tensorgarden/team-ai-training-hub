@@ -374,6 +374,7 @@ export const demoTrainingModules: TrainingModule[] = [
     criticalThinkingCheckpoint: "Name one assumption in the AI draft, verify its most consequential claim against the source artifact, and record what evidence would make you reject the output.",
     independentJudgmentDrill: "Draft the status-update decision and supporting rationale without AI; only then reveal the model rewrite, compare each changed claim, and keep or revise the original judgment with source evidence.",
     reasoningOwnershipReflection: "After the comparison, rate your confidence in the final status decision, name which reasoning remains yours, and record whether AI saved time without replacing the deeper source review.",
+    activeOversightPractice: "Ask a peer reviewer to observe the learner inspect the source-backed status decision, challenge one consequential assumption, and record the evidence that would justify stopping or approving the workflow.",
   },
   {
     id: "tm_002",
@@ -397,6 +398,7 @@ export const demoTrainingModules: TrainingModule[] = [
     criticalThinkingCheckpoint: "State what could make the selected variant wrong, verify two decision-critical claims against source evidence, and explain why the rejected variants should not be trusted.",
     independentJudgmentDrill: "Score the operations report independently before viewing any AI ranking; then compare the recommendation, revise only where source evidence warrants it, and explain every unchanged decision.",
     reasoningOwnershipReflection: "After choosing a variant, rate confidence in the decision, identify the analysis you still own, and document whether faster generation reduced the depth of evidence review.",
+    activeOversightPractice: "Have an accountable peer reviewer inspect the independent score and model comparison, challenge one weighting choice, and pause trust until the final ranking is supported by source evidence.",
   },
   {
     id: "tm_003",
@@ -420,6 +422,7 @@ export const demoTrainingModules: TrainingModule[] = [
     criticalThinkingCheckpoint: "Separate AI-generated hypotheses from source-backed architecture risks, challenge one plausible but unsupported finding, and document the evidence required for approval.",
     independentJudgmentDrill: "Record an architecture risk assessment before opening Claude; then compare its findings with the human baseline, revise only source-supported judgments, and flag any AI-led change for peer review.",
     reasoningOwnershipReflection: "After the architecture review, state which risk judgments remain yours, rate confidence after challenging Claude, and record any speed-versus-depth trade-off that needs peer review.",
+    activeOversightPractice: "Route the source-anchored architecture decision to an engineering peer who can challenge a plausible risk, pause approval, and record the evidence used to resume the workflow.",
   },
   {
     id: "tm_004",
@@ -443,6 +446,7 @@ export const demoTrainingModules: TrainingModule[] = [
     criticalThinkingCheckpoint: "Verify each external claim against an approved source, identify one assumption the model made about the prospect, and reject copy whose evidence cannot be traced.",
     independentJudgmentDrill: "Select and substantiate the outreach claims without AI before viewing the generated sequence; then compare differences, reject unsupported changes, and document why each human judgment was kept or revised.",
     reasoningOwnershipReflection: "Before approval, name the outreach claims you personally own, rate confidence after rejecting unsupported copy, and record whether AI speed reduced research or review depth.",
+    activeOversightPractice: "Ask a compliance reviewer to challenge each externally verifiable claim, block unsupported copy, and record the approved evidence before the sequence is sent.",
   },
   {
     id: "tm_005",
@@ -466,6 +470,7 @@ export const demoTrainingModules: TrainingModule[] = [
     criticalThinkingCheckpoint: "Explain which evidence supports the handling decision, challenge the model recommendation in one ambiguous case, and escalate rather than accept an unsafe shortcut.",
     independentJudgmentDrill: "Classify each data-handling case without AI before seeing the model recommendation; then compare outcomes, revise only against policy evidence, and escalate any unresolved disagreement.",
     reasoningOwnershipReflection: "After resolving the case, state which safety judgment remains yours, rate confidence after challenging the model, and record whether speed pressure displaced policy review depth.",
+    activeOversightPractice: "Have a data-safety reviewer observe the classification, stop unsafe handling when policy evidence is missing, and document the intervention before the learner proceeds.",
   },
 ];
 

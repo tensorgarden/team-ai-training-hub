@@ -320,6 +320,17 @@ describe("Team AI Training Hub — demo data integrity", () => {
     }
   });
 
+  it("makes active oversight observable before module evidence is trusted", () => {
+    for (const tm of demoTrainingModules) {
+      const oversight = tm.activeOversightPractice;
+
+      expect(oversight.trim().length, `${tm.id} needs a substantial active-oversight practice`).toBeGreaterThan(100);
+      expect(oversight.toLowerCase(), `${tm.id} must name a peer or accountable reviewer`).toMatch(/peer|reviewer|compliance|data-safety/);
+      expect(oversight.toLowerCase(), `${tm.id} must allow intervention before trust`).toMatch(/challenge|pause|stop|block|intervene/);
+      expect(oversight.toLowerCase(), `${tm.id} must anchor the intervention in evidence`).toMatch(/evidence|source|policy/);
+    }
+  });
+
   it("adoption velocity shows positive week-over-week and month-over-month growth", () => {
     expect(demoAdoptionMetrics.previousWeekPrompts).toBeGreaterThan(0);
     expect(demoAdoptionMetrics.previousMonthPrompts).toBeGreaterThan(0);

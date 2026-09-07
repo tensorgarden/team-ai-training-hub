@@ -95,6 +95,7 @@ export interface TrainingModule {
   criticalThinkingCheckpoint: string;
   independentJudgmentDrill: string;
   reasoningOwnershipReflection: string;
+  activeOversightPractice: string;
 }
 
 export type CapabilityCheckStatus = "pending" | "passed" | "needs_review";
