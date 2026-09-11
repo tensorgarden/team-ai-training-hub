@@ -418,6 +418,33 @@ describe("Team AI Training Hub — demo data integrity", () => {
       Math.round((supportedMembers.length / demoTeamMembers.length) * 100)
     );
   });
+
+  it('targets manager support at members below their role benchmark', () => {
+    const supportedMembers = demoTeamMembers.filter(member =>
+      Boolean(member.managerSupportOwner && member.managerCheckInAt && member.managerSupportAction)
+    );
+
+    for (const member of supportedMembers) {
+      expect(member.adoptionScore, `${member.id} has support but is not below the role benchmark`).toBeLessThan(member.roleBenchmark);
+      expect(member.managerSupportAction?.toLowerCase(), `${member.id} support action should name applied practice`).toMatch(/workflow|practice|review|sandbox|workspace/);
+    }
+  });
+
+  it('schedules workflow transfer review after manager support', () => {
+    const supportedMembers = demoTeamMembers.filter(member =>
+      Boolean(member.managerSupportOwner && member.managerCheckInAt && member.managerSupportAction)
+    );
+
+    for (const member of supportedMembers) {
+      const checkIn = new Date(member.managerCheckInAt ?? '').getTime();
+      const transferReview = new Date(member.workflowTransferReviewAt ?? '').getTime();
+
+      expect(Number.isNaN(checkIn), `${member.id} has an invalid manager check-in date`).toBe(false);
+      expect(Number.isNaN(transferReview), `${member.id} has an invalid workflow transfer review date`).toBe(false);
+      expect(transferReview, `${member.id} workflow review must follow manager support`).toBeGreaterThan(checkIn);
+      expect(member.workflowTransferSuccessCriteria?.trim().length ?? 0, `${member.id} needs measurable transfer criteria`).toBeGreaterThan(80);
+    }
+  });
 });
 
 describe("Team AI Training Hub — post-training capability checks", () => {
