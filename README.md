@@ -14,6 +14,8 @@ A dashboard for training teams on ChatGPT and Claude, tracking AI adoption, mana
 
 Most companies invest in AI tools and then wonder why adoption flatlines at 30%. The problem is not the technology — it is the training gap. Teams want to use ChatGPT and Claude, but they do not know what good prompts look like, which use cases are safe, or whether their efforts are actually productive.
 
+Recent workplace research points to a related failure mode: leadership behavior and role-based capability building matter more than simply making a tool available. McKinsey's January 2025 workplace report identifies leadership as a major adoption barrier, while its 2025 State of AI research highlights role-based training and embedding AI into frontline workflows. This demo therefore treats prompt volume as one signal, not proof of value: manager follow-through, capability checks, workflow-transfer reviews, and pre/post operational benchmarks remain visible alongside adoption metrics.
+
 "I gave my team ChatGPT and three months later, only two people were using it regularly," one operations director told us. "The rest said it was 'not for them' because their first few prompts returned garbage."
 
 This dashboard shows what happens when you pair AI tools with structured training, a shared prompt library, and adoption tracking. Every team member gets a visibility score. High-value prompt templates are shared and rated. Training modules track completion. And the usage log shows real activity — not guesswork.
